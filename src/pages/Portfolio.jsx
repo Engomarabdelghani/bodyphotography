@@ -1,11 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import PortfolioCard from '../components/PortfolioCard';
-import { getAllGalleries } from '../data/galleries';
+import { useGalleries } from '../hooks/useLiveGalleries';
 import { FiFilter } from 'react-icons/fi';
 
 const Portfolio = () => {
-  const galleries = getAllGalleries();
+  const { galleries } = useGalleries();
   const [filter, setFilter] = React.useState('all');
 
   // Galleries with images

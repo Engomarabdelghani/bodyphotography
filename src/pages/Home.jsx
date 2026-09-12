@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import ImageSlider from '../components/ImageSlider';
 import { FiArrowRight, FiCamera, FiZap, FiAward, FiBriefcase } from 'react-icons/fi';
-import { heroImages, featuredGalleries } from '../data/galleries';
+import { useHeroImages, useFeaturedGalleries } from '../hooks/useLiveGalleries';
 
 const Home = () => {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { images: heroImages } = useHeroImages();
+  const featuredGalleries = useFeaturedGalleries(6);
 
   useEffect(() => {
     const interval = setInterval(() => {

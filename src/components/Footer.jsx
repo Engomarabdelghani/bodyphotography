@@ -176,7 +176,15 @@ const Footer = () => {
                   </motion.a>
                 ))}
               </div>
-              <p className="text-gray-500 text-xs">
+
+              <Link
+                to="/admin/login"
+                className="inline-flex items-center justify-center w-full rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-slate-950 transition-all"
+              >
+                Admin Panel
+              </Link>
+
+              <p className="text-gray-500 text-xs mt-4">
                 Follow us on social media for the latest work and updates.
               </p>
             </motion.div>

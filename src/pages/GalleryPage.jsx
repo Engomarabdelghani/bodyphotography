@@ -3,12 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowLeft, FiPlay } from 'react-icons/fi';
 import MediaLightbox from '../components/MediaLightbox';
-import { getGalleryById } from '../data/galleries';
+import { useGallery } from '../hooks/useLiveGalleries';
 
 const GalleryPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const gallery = getGalleryById(id);
+  const { gallery } = useGallery(id);
 
   const [lightbox, setLightbox] = useState({ isOpen: false, initialIndex: 0 });
   const isDragging = useRef(false);
