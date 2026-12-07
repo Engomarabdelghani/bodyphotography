@@ -2,12 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ImageSlider from '../components/ImageSlider';
+import { useHomeContent } from '../hooks/useHomeContent';
 import { useHeroImages, useFeaturedGalleries } from '../hooks/useLiveGalleries';
 
-const stats = [
-  { n: '10+', l: 'Years of experience' }, { n: '500+', l: 'Projects completed' },
-  { n: '1000+', l: 'Happy clients' }, { n: '20+', l: 'Awards won' },
-];
 const strengths = [
   { t: 'Professional quality', d: '4K Ultra HD with premium editing and colour grading.' },
   { t: 'Fast delivery', d: 'Quick turnaround without compromising quality.' },
@@ -20,21 +17,22 @@ const reveal = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0
 const Home = () => {
   const { images } = useHeroImages();
   const work = useFeaturedGalleries(6);
+  const c = useHomeContent();
 
   return (
     <div className="w-full">
-      <ImageSlider images={images} />
+      <ImageSlider images={images} intro={c.heroText} />
 
       {/* Intro + stats */}
       <section className="container-custom section-padding grid lg:grid-cols-12 gap-14">
         <motion.h2 {...reveal} className="lg:col-span-7">
-          Let us tell your story through <span className="gradient-text">stunning visuals.</span>
+          {c.introTitle}
         </motion.h2>
         <motion.p {...reveal} className="lg:col-span-4 lg:col-start-9 text-white/60 text-lg self-end">
-          Professional photography and videography for weddings, events, products and the football pitch.
+          {c.introText}
         </motion.p>
         <dl className="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 border-t hairline">
-          {stats.map((s) => (
+          {c.stats.map((s) => (
             <div key={s.l} className="py-8 pr-4 border-b md:border-b-0 hairline">
               <dt className="font-display text-5xl md:text-6xl">{s.n}</dt>
               <dd className="text-white/50 text-sm mt-1">{s.l}</dd>
@@ -85,10 +83,10 @@ const Home = () => {
       <section className="relative overflow-hidden border-t hairline">
         <div className="container-custom py-28 md:py-44 text-center">
           <motion.h2 {...reveal} className="max-w-4xl mx-auto !text-[clamp(2.8rem,7vw,6rem)]">
-            Ready to create something <span className="gradient-text">amazing?</span>
+            {c.ctaTitle}
           </motion.h2>
           <p className="text-white/55 text-lg mt-6 mb-10 max-w-xl mx-auto">
-            Let’s collaborate and bring your vision to life with photography and videography.
+            {c.ctaText}
           </p>
           <Link to="/contact" className="btn-gradient !px-10 !py-4 text-base">Book your session</Link>
         </div>

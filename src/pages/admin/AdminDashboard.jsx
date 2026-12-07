@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiLogOut, FiImage, FiFolder, FiPlus, FiDownloadCloud, FiExternalLink } from 'react-icons/fi';
+import { FiLogOut, FiImage, FiFolder, FiPlus, FiDownloadCloud, FiExternalLink, FiEdit3 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import { useGalleries } from '../../hooks/useLiveGalleries';
 import { createGallery, importStaticDataIntoFirestore } from '../../lib/adminData';
 import HeroManager from './HeroManager';
+import HomeManager from './HomeManager';
 import GalleryEditor from './GalleryEditor';
 
 const AdminDashboard = () => {
@@ -69,7 +70,7 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        <div className="flex gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-8">
           <button
             onClick={() => setTab('galleries')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold ${
@@ -86,9 +87,18 @@ const AdminDashboard = () => {
           >
             <FiImage /> Main Slider
           </button>
+          <button
+            onClick={() => { setTab('home'); setOpenGalleryId(null); }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold ${
+              tab === 'home' ? 'bg-primary text-slate-950' : 'bg-white/5 text-white/60'
+            }`}
+          >
+            <FiEdit3 /> Homepage Text
+          </button>
         </div>
 
         {tab === 'hero' && <HeroManager />}
+        {tab === 'home' && <HomeManager />}
 
         {tab === 'galleries' && (
           <>

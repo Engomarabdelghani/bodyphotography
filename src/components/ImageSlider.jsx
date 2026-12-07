@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const DURATION = 6500;
 
 /** Cinematic full-screen hero: crossfading frames with slow zoom, title bottom-left, progress bars bottom-right. */
-const ImageSlider = ({ images }) => {
+const ImageSlider = ({ images, intro }) => {
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setI((p) => (p + 1) % images.length), DURATION);
@@ -25,7 +25,7 @@ const ImageSlider = ({ images }) => {
 
       <div className="relative z-10 h-full container-custom flex flex-col justify-end pb-14 md:pb-20">
         <p className="max-w-md text-white/70 mb-6 text-sm md:text-base">
-          Photographer & videographer based in Benha, Egypt. Weddings, football, events and products.
+          {intro}
         </p>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div className="overflow-hidden">

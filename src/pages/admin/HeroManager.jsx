@@ -52,8 +52,8 @@ const HeroManager = () => {
           >
             <img src={img.src} alt="" className="w-20 h-14 object-cover rounded-lg flex-shrink-0" />
             <input
-              value={img.title || ''}
-              onChange={(e) => handleTitleChange(idx, e.target.value)}
+              defaultValue={img.title || ''}
+              onBlur={(e) => e.target.value !== (img.title || '') && handleTitleChange(idx, e.target.value)}
               placeholder="Image title"
               className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-primary text-sm"
             />

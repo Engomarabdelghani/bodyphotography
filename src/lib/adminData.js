@@ -115,3 +115,10 @@ export async function hasAnyLiveGalleries() {
   if (error) throw error;
   return (data?.length ?? 0) > 0;
 }
+
+// ---------- Editable homepage text ----------
+export async function saveHomeContent(data) {
+  const client = ensureSupabase();
+  const { error } = await client.from('site').upsert({ id: 'home', data });
+  if (error) throw error;
+}

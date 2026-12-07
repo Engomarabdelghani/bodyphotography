@@ -48,3 +48,6 @@ with check (auth.uid() is not null);
 -- insert into public.site (id, images)
 -- values ('hero', '[]'::jsonb)
 -- on conflict (id) do nothing;
+
+-- Homepage content (run once)
+alter table public.site add column if not exists data jsonb default '{}'::jsonb;
