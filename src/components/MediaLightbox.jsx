@@ -116,7 +116,7 @@ const MediaLightbox = ({
                 <motion.video
                   key={currentIndex}
                   src={currentItem.src}
-                  poster={currentItem.src}
+                  poster={currentItem.thumbnail}
                   controls
                   autoPlay
                   muted
@@ -178,7 +178,7 @@ const MediaLightbox = ({
                     {currentItem.categories.map((cat, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 text-sm font-semibold bg-blue-600 text-white rounded-full"
+                        className="px-3 py-1 text-sm font-semibold bg-[var(--bronze)] !text-black text-white rounded-full"
                       >
                         {cat}
                       </span>
@@ -203,7 +203,7 @@ const MediaLightbox = ({
                 initial={{ width: 0 }}
                 animate={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
                 transition={{ duration: 0.3 }}
-                className="h-full bg-blue-500"
+                className="h-full bg-[var(--cyan)]"
               />
             </div>
           )}

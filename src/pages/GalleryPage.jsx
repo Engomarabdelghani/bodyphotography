@@ -70,7 +70,7 @@ const GalleryPage = () => {
           <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
             {gallery.category}
           </p>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-4">
+          <h1 className="mb-4">
             {gallery.title}
           </h1>
           <p className="text-white/50 text-lg max-w-2xl mb-4">
@@ -89,7 +89,7 @@ const GalleryPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="columns-1 sm:columns-2 lg:columns-3 gap-4 [&>*]:mb-4 [&>*]:break-inside-avoid"
           >
             {gallery.media.map((media, index) => (
               <motion.div
@@ -98,20 +98,20 @@ const GalleryPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.04, 0.6) }}
                 onClick={() => handleMediaClick(index)}
-                className="group cursor-pointer rounded-2xl overflow-hidden border border-white/8 bg-white/4 hover:border-primary/40 transition-all duration-300"
+                className="group cursor-pointer overflow-hidden bg-[var(--panel)] transition-all duration-300"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-white/5">
+                <div className="relative overflow-hidden">
                   {media.type === 'image' ? (
                     <motion.img
                       src={media.src}
                       alt={media.title || ''}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-auto block transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                     />
                   ) : (
                     <video
                       src={media.src}
-                      className="w-full h-full object-cover"
+                      className="w-full aspect-video object-cover"
                       muted
                       playsInline
                       onMouseEnter={(e) => e.target.play()}
@@ -129,7 +129,7 @@ const GalleryPage = () => {
                   {/* Play button for videos */}
                   {media.type === 'video' && (
                     <div className="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition">
-                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
+                      <div className="w-14 h-14 rounded-full bg-[var(--cyan)] flex items-center justify-center">
                         <FiPlay className="w-5 h-5 ml-1 text-slate-950" />
                       </div>
                     </div>

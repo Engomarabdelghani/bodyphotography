@@ -22,8 +22,8 @@ export default {
         'surface-darker': '#05080f',
       },
       fontFamily: {
-        sans: ['"Inter"', '"Segoe UI"', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Manrope"', '"Segoe UI"', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       fontSize: {
         'xs': '0.75rem',
