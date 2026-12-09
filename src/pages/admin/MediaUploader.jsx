@@ -40,6 +40,9 @@ const MediaUploader = ({ onUploaded, label = 'اضغط لاختيار صور أ�
     for (let i = 0; i < files.length; i++) {
       setProgress({ done: i, total: files.length, pct: 0 });
       try {
+        if (files[i].type.startsWith('video') && files[i].size > 100 * 1024 * 1024) {
+          throw new Error('الفيديو أكبر من 100MB (حد Cloudinary المجاني). صغّره أو قصّه الأول');
+        }
         const file = await shrink(files[i]);
         const res = await uploadToCloudinary(file, (pct) => setProgress({ done: i, total: files.length, pct }));
         await onUploaded({ type: res.resourceType, src: res.url, thumb: res.thumb, title: files[i].name.replace(/\.[^/.]+$/, '') });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FiTrash2, FiChevronUp, FiChevronDown } from 'react-icons/fi';
 import { useHeroImages } from '../../hooks/useLiveGalleries';
-import { saveHeroImages, moveMediaItem, removeMediaItem, addMediaItem } from '../../lib/adminData';
+import { saveHeroImages, moveMediaItem, removeMediaItem, appendHeroImage } from '../../lib/adminData';
 import MediaUploader from './MediaUploader';
 
 const HeroManager = () => {
@@ -18,7 +18,7 @@ const HeroManager = () => {
     // hero only shows images
     if (result.type !== 'image') return;
     const item = { src: result.src, title: result.title, description: '', alt: result.title };
-    persist(addMediaItem(images, item));
+    return appendHeroImage(item);
   };
 
   const handleRemove = (idx) => {
@@ -41,7 +41,7 @@ const HeroManager = () => {
       <p className="text-white/50 text-sm mb-4">These images appear at the top of the homepage.</p>
 
       <div className="mb-6">
-        <MediaUploader onUploaded={handleUploaded} label="Upload a new slider image" />
+        <MediaUploader onUploaded={handleUploaded} label="اضغط لاختيار صور للسلايدر (صور فقط)" accept="image/*" />
       </div>
 
       <div className="space-y-3">

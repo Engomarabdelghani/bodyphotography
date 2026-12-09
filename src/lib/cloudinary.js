@@ -50,7 +50,10 @@ export function uploadToCloudinary(file, onProgress) {
         if (xhr.status >= 200 && xhr.status < 300) {
           resolve({
             publicId: data.public_id,
-            url: data.secure_url,
+            url:
+              resourceType === 'video'
+                ? data.secure_url.replace('/upload/', '/upload/f_mp4,vc_h264,q_auto/').replace(/\.\w+$/, '.mp4')
+                : data.secure_url,
             resourceType,
             thumb:
               resourceType === 'video'

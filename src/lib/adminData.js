@@ -122,3 +122,27 @@ export async function saveHomeContent(data) {
   const { error } = await client.from('site').upsert({ id: 'home', data });
   if (error) throw error;
 }
+
+// ---------- Safe appends (used by multi-file upload) ----------
+// Reads the latest list from the database each time and runs one at a time,
+// so uploading many files never overwrites earlier ones.
+let queue = Promise.resolve();
+const enqueue = (fn) => { const run = queue.then(fn); queue = run.catch(() => {}); return run; };
+
+export function appendGalleryMedia(id, item) {
+  return enqueue(async () => {
+    const client = ensureSupabase();
+    const { data, error } = await client.from('galleries').select('media').eq('id', id).single();
+    if (error) throw error;
+    await setGalleryMedia(id, [...(data.media || []), item]);
+  });
+}
+
+export function appendHeroImage(item) {
+  return enqueue(async () => {
+    const client = ensureSupabase();
+    const { data, error } = await client.from('site').select('images').eq('id', 'hero').maybeSingle();
+    if (error) throw error;
+    await saveHeroImages([...(data?.images || []), item]);
+  });
+}

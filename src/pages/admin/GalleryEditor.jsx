@@ -5,7 +5,7 @@ import {
   updateGalleryMeta,
   deleteGallery,
   setGalleryMedia,
-  addMediaItem,
+  appendGalleryMedia,
   removeMediaItem,
   moveMediaItem,
 } from '../../lib/adminData';
@@ -39,7 +39,7 @@ const GalleryEditor = ({ galleryId, onBack }) => {
   };
 
   const handleUploaded = async (item) => {
-    await setGalleryMedia(galleryId, addMediaItem(media, item));
+    await appendGalleryMedia(galleryId, item);
   };
 
   const handleRemove = async (index) => {
